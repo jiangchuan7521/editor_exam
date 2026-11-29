@@ -1,0 +1,8 @@
+bin/
+obj/
+publish/
+*.user
+*.suo
+.vs/
+src/EditorExam.Setup/Resources/EditorExam.exe
+dist/

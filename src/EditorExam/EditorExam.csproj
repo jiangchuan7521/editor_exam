@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>EditorExam</AssemblyName>
+    <RootNamespace>EditorExam</RootNamespace>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Product>编校每日练</Product>
+    <Company>editor_exam</Company>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\questions.json" LogicalName="EditorExam.questions.json" />
+    <EmbeddedResource Include="Resources\book.json" LogicalName="EditorExam.book.json" Condition="Exists('Resources\book.json')" />
+    <EmbeddedResource Include="Resources\app.ico" LogicalName="EditorExam.app.ico" Condition="Exists('Resources\app.ico')" />
+  </ItemGroup>
+</Project>
