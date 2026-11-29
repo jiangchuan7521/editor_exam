@@ -109,7 +109,7 @@ public class LoginForm : Form
 
         var lblVersion = new Label
         {
-            Text = $"{Program.AppVersion} · 第一章第一节题库已就绪",
+            Text = $"{Program.AppVersion} · 全书题库已就绪",
             Font = Theme.F(9),
             ForeColor = Theme.SubText,
             AutoSize = false,

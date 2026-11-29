@@ -8,9 +8,9 @@
     <AssemblyName>EditorExam</AssemblyName>
     <RootNamespace>EditorExam</RootNamespace>
     <ApplicationIcon>Resources\app.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0.0</FileVersion>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Version>1.1.0</Version>
+    <FileVersion>1.1.0.0</FileVersion>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
     <Product>编校每日练</Product>
     <Company>editor_exam</Company>
     <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Reflection;
+using System.Text;
 using System.Text.Json;
 using Microsoft.Win32;
 
@@ -36,24 +37,45 @@ public static class Store
         {
             if (_bank != null) return _bank;
             EnsureDataDir();
+            var asm = Assembly.GetExecutingAssembly();
+
+            // 内置题库：版本变化时自动升级到新版题库，不影响已有答题记录
+            string embeddedJson;
+            using (var res = asm.GetManifestResourceStream("EditorExam.questions.json")
+                              ?? throw new FileNotFoundException("缺少内置题库资源 questions.json"))
+            using (var sr = new StreamReader(res, Encoding.UTF8))
+            {
+                embeddedJson = sr.ReadToEnd();
+            }
+            var embedded = JsonSerializer.Deserialize<QuestionBank>(embeddedJson, Json.Options) ?? new QuestionBank();
             if (!File.Exists(QuestionsPath))
             {
-                var res = Assembly.GetExecutingAssembly().GetManifestResourceStream("EditorExam.questions.json")
-                          ?? throw new FileNotFoundException("缺少内置题库资源 questions.json");
-                using var fs = File.Create(QuestionsPath);
-                res.CopyTo(fs);
+                File.WriteAllText(QuestionsPath, embeddedJson);
+                _bank = embedded;
             }
-            if (!File.Exists(BookPath))
+            else
             {
-                var bookRes = Assembly.GetExecutingAssembly().GetManifestResourceStream("EditorExam.book.json");
+                var existing = JsonSerializer.Deserialize<QuestionBank>(File.ReadAllText(QuestionsPath), Json.Options);
+                if (existing == null || !string.Equals(existing.Version, embedded.Version, StringComparison.Ordinal))
+                {
+                    File.WriteAllText(QuestionsPath, embeddedJson);
+                    _bank = embedded;
+                }
+                else
+                {
+                    _bank = existing;
+                }
+            }
+
+            // 结构化全书为只读参考资料，每次启动都以内置版本为准
+            using (var bookRes = asm.GetManifestResourceStream("EditorExam.book.json"))
+            {
                 if (bookRes != null)
                 {
                     using var bfs = File.Create(BookPath);
                     bookRes.CopyTo(bfs);
                 }
             }
-            _bank = JsonSerializer.Deserialize<QuestionBank>(File.ReadAllText(QuestionsPath), Json.Options)
-                    ?? new QuestionBank();
             return _bank;
         }
     }

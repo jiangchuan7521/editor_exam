@@ -16,7 +16,7 @@ public class MainForm : Form
 
     public MainForm(bool startMinimized)
     {
-        Text = "编校每日练 v1.0.0";
+        Text = "编校每日练 " + Program.AppVersion;
         Icon = AppIcon.Load();
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = Theme.Bg;
